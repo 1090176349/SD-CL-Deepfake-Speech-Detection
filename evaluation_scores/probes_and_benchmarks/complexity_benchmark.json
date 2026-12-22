@@ -1,0 +1,79 @@
+{
+  "ours_sdcl": {
+    "name": "Ours (LAWA+MS-SAN+SD-CL)",
+    "params": {
+      "frontend": {
+        "total": 317390592,
+        "trainable": 317390592
+      },
+      "lawa": {
+        "total": 3810074,
+        "trainable": 3810074
+      },
+      "ms_san": {
+        "total": 2656662,
+        "trainable": 2656662
+      },
+      "fusion_gate": {
+        "total": 525824,
+        "trainable": 525824
+      },
+      "sdcl_encoders": {
+        "total": 1350016,
+        "trainable": 1350016
+      },
+      "sdcl_heads": {
+        "total": 370334,
+        "trainable": 370334
+      },
+      "total": {
+        "total": 326103503,
+        "trainable": 326103503
+      }
+    },
+    "total_gflops": 154.219,
+    "total_gmacs": 77.11,
+    "module_gflops": {
+      "frontend": 148.7811,
+      "lawa": 0.0842,
+      "ms_san": 5.3515,
+      "fusion_gate": 0.001,
+      "sdcl_infer": 0.0011
+    },
+    "lat_b1_ms": 73.41,
+    "rtf_b1": 0.01818,
+    "lat_b16_ms_per_utt": 11.98,
+    "rtf_b16": 0.00297,
+    "peak_vram_b1_gib": 1.972,
+    "peak_vram_b16_gib": 3.266
+  },
+  "fairsls": {
+    "name": "XLS-R + SLS (fairsls)",
+    "params": {
+      "frontend": {
+        "total": 317390592,
+        "trainable": 317390592
+      },
+      "sls_head": {
+        "total": 23399429,
+        "trainable": 23399429
+      },
+      "total": {
+        "total": 340790021,
+        "trainable": 340790021
+      }
+    },
+    "total_gflops": 148.828,
+    "total_gmacs": 74.414,
+    "module_gflops": {
+      "frontend": 148.7811,
+      "sls_head": 0.0468
+    },
+    "lat_b1_ms": 48.69,
+    "rtf_b1": 0.01206,
+    "lat_b16_ms_per_utt": 9.09,
+    "rtf_b16": 0.00225,
+    "peak_vram_b1_gib": 2.047,
+    "peak_vram_b16_gib": 3.34
+  }
+}

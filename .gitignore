@@ -1,0 +1,24 @@
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Pre-trained weights, datasets, and local path config
+pretrained/
+datasets/
+.data-root
+
+# Local training outputs and logs (keep published verification scores in evaluation_scores/)
+outputs/
+*.pth
+*.pt
+*.npz
+!evaluation_scores/**/*.npz
+*.log
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

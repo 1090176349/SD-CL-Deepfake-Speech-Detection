@@ -1,0 +1,118 @@
+{
+  "2021LA_codec": {
+    "alaw": {
+      "n": 19436,
+      "ours_eer": 1.35,
+      "ours_dcf": 0.0382,
+      "sls_eer": 1.41,
+      "sls_dcf": 0.0387
+    },
+    "g722": {
+      "n": 19375,
+      "ours_eer": 1.1,
+      "ours_dcf": 0.0303,
+      "sls_eer": 1.5,
+      "sls_dcf": 0.0377
+    },
+    "gsm": {
+      "n": 23520,
+      "ours_eer": 3.01,
+      "ours_dcf": 0.0833,
+      "sls_eer": 3.14,
+      "sls_dcf": 0.0834
+    },
+    "none": {
+      "n": 19421,
+      "ours_eer": 0.56,
+      "ours_dcf": 0.0149,
+      "sls_eer": 0.77,
+      "sls_dcf": 0.0211
+    },
+    "opus": {
+      "n": 23520,
+      "ours_eer": 2.35,
+      "ours_dcf": 0.0623,
+      "sls_eer": 2.97,
+      "sls_dcf": 0.0764
+    },
+    "pstn": {
+      "n": 19384,
+      "ours_eer": 3.09,
+      "ours_dcf": 0.08,
+      "sls_eer": 3.0,
+      "sls_dcf": 0.0804
+    },
+    "ulaw": {
+      "n": 23520,
+      "ours_eer": 1.23,
+      "ours_dcf": 0.0337,
+      "sls_eer": 1.27,
+      "sls_dcf": 0.0348
+    }
+  },
+  "2021DF_codec": {
+    "high_m4a": {
+      "n": 54070,
+      "ours_eer": 2.5,
+      "ours_dcf": 0.0602,
+      "sls_eer": 1.74,
+      "sls_dcf": 0.0481
+    },
+    "high_mp3": {
+      "n": 54075,
+      "ours_eer": 2.72,
+      "ours_dcf": 0.0611,
+      "sls_eer": 1.85,
+      "sls_dcf": 0.0462
+    },
+    "high_ogg": {
+      "n": 65917,
+      "ours_eer": 2.34,
+      "ours_dcf": 0.0593,
+      "sls_eer": 1.88,
+      "sls_dcf": 0.0453
+    },
+    "low_m4a": {
+      "n": 54041,
+      "ours_eer": 2.39,
+      "ours_dcf": 0.0559,
+      "sls_eer": 1.89,
+      "sls_dcf": 0.0422
+    },
+    "low_mp3": {
+      "n": 53998,
+      "ours_eer": 2.92,
+      "ours_dcf": 0.0689,
+      "sls_eer": 1.93,
+      "sls_dcf": 0.0412
+    },
+    "low_ogg": {
+      "n": 65917,
+      "ours_eer": 2.7,
+      "ours_dcf": 0.0714,
+      "sls_eer": 2.01,
+      "sls_dcf": 0.0489
+    },
+    "mp3m4a": {
+      "n": 65917,
+      "ours_eer": 3.15,
+      "ours_dcf": 0.0736,
+      "sls_eer": 2.01,
+      "sls_dcf": 0.0435
+    },
+    "nocodec": {
+      "n": 54076,
+      "ours_eer": 2.34,
+      "ours_dcf": 0.0585,
+      "sls_eer": 1.66,
+      "sls_dcf": 0.0449
+    },
+    "oggm4a": {
+      "n": 65917,
+      "ours_eer": 2.75,
+      "ours_dcf": 0.0697,
+      "sls_eer": 2.09,
+      "sls_dcf": 0.0521
+    }
+  }
+}

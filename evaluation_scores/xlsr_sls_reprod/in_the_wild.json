@@ -1,0 +1,19 @@
+{
+  "n": 31779,
+  "eer": 7.896073121191605,
+  "min_dcf": 0.2236151199285367,
+  "auc": 0.9687954643137876,
+  "auc_upper_bound": 0.9937652029264795,
+  "cost_model": {
+    "p_spoof": 0.05,
+    "c_miss": 1.0,
+    "c_fa": 10.0,
+    "c_def": 0.5
+  },
+  "eer_threshold": 7.943359375,
+  "eer_p_miss_bona": 0.07889595752141462,
+  "eer_p_fa_spoof": 0.07896073121191605,
+  "min_dcf_threshold": 8.625,
+  "min_dcf_p_miss_bona": 0.06441917547462807,
+  "min_dcf_p_fa_spoof": 0.10121868652674337
+}

@@ -1,0 +1,35 @@
+{
+  "seed1234": {
+    "eff_rank_z_content": 4.48,
+    "eff_rank_z_speaker": 6.37,
+    "eff_rank_z_spoof": 1.02,
+    "mean_pairwise_cos_z_content": 0.9974,
+    "phone_kl": 0.916,
+    "uniform_phone_kl": 3.236,
+    "dom_phoneme_top1_acc": 26.85,
+    "dom_phoneme_top5_acc": 75.95,
+    "chance_top1_acc": 0.26
+  },
+  "seed42": {
+    "eff_rank_z_content": 6.36,
+    "eff_rank_z_speaker": 3.12,
+    "eff_rank_z_spoof": 1.03,
+    "mean_pairwise_cos_z_content": 0.9972,
+    "phone_kl": 0.9138,
+    "uniform_phone_kl": 3.236,
+    "dom_phoneme_top1_acc": 21.65,
+    "dom_phoneme_top5_acc": 75.95,
+    "chance_top1_acc": 0.26
+  },
+  "seed2024": {
+    "eff_rank_z_content": 3.94,
+    "eff_rank_z_speaker": 5.94,
+    "eff_rank_z_spoof": 1.02,
+    "mean_pairwise_cos_z_content": 0.9974,
+    "phone_kl": 0.9158,
+    "uniform_phone_kl": 3.236,
+    "dom_phoneme_top1_acc": 24.35,
+    "dom_phoneme_top5_acc": 75.95,
+    "chance_top1_acc": 0.26
+  }
+}

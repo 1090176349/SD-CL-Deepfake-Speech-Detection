@@ -1,0 +1,106 @@
+{
+  "checkpoint": "ours_sdcl_seed1234/epoch_3.pth",
+  "split": "2019LA_dev",
+  "n_total": 4000,
+  "n_bonafide": 2000,
+  "n_spoof": 2000,
+  "spoof_probe": {
+    "z_content": {
+      "auc": 1.0,
+      "eer": 0.0
+    },
+    "z_speaker": {
+      "auc": 1.0,
+      "eer": 0.167
+    },
+    "z_spoof": {
+      "auc": 1.0,
+      "eer": 0.167
+    }
+  },
+  "speaker_probe_bonafide": {
+    "z_content": {
+      "n_bona": 2000,
+      "n_speakers": 20,
+      "chance": 0.05,
+      "acc_geo": 0.7117,
+      "acc_std": 0.9633
+    },
+    "z_speaker": {
+      "n_bona": 2000,
+      "n_speakers": 20,
+      "chance": 0.05,
+      "acc_geo": 0.9433,
+      "acc_std": 0.95
+    },
+    "z_spoof": {
+      "n_bona": 2000,
+      "n_speakers": 20,
+      "chance": 0.05,
+      "acc_geo": 0.6567,
+      "acc_std": 0.8833
+    }
+  },
+  "debiased_cka": {
+    "z_content__z_speaker": 0.8523,
+    "z_content__z_spoof": 0.9655,
+    "z_speaker__z_spoof": 0.7923
+  },
+  "debiased_cka_within_class": {
+    "z_content__z_speaker": 0.3802,
+    "z_content__z_spoof": 0.1878,
+    "z_speaker__z_spoof": 0.1169
+  },
+  "lawa_weights_bonafide": [
+    0.03763,
+    0.03563,
+    0.03897,
+    0.03877,
+    0.04753,
+    0.0496,
+    0.04788,
+    0.05894,
+    0.05634,
+    0.05938,
+    0.05676,
+    0.05945,
+    0.05226,
+    0.04264,
+    0.03691,
+    0.03352,
+    0.03962,
+    0.03871,
+    0.03664,
+    0.0454,
+    0.03898,
+    0.01235,
+    0.01367,
+    0.02243
+  ],
+  "lawa_weights_spoof": [
+    0.03522,
+    0.03269,
+    0.03448,
+    0.03526,
+    0.03708,
+    0.03436,
+    0.03071,
+    0.03183,
+    0.03196,
+    0.03652,
+    0.03456,
+    0.04042,
+    0.03586,
+    0.02909,
+    0.02768,
+    0.03191,
+    0.04407,
+    0.06141,
+    0.07251,
+    0.08675,
+    0.0929,
+    0.03321,
+    0.03982,
+    0.02969
+  ]
+}
