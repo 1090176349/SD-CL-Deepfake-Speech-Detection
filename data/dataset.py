@@ -39,7 +39,7 @@ EXPECTED = {
 
 
 class PaperDataset(Dataset):
-    """Unified anti-spoofing dataset with speaker IDs and training-only phoneme teacher posteriors."""
+    """Unified anti-spoofing dataset with speaker IDs and training-only empirical phoneme distributions."""
 
     def __init__(self, cfg, split: str, train: bool = False):
         if split not in SPLITS:

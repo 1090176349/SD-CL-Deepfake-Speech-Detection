@@ -122,7 +122,7 @@ class Config:
     num_speakers: int = 20              # Number of training speakers in ASVspoof 2019 LA train
     sdcl_dropout: float = 0.1
     phone_cache: str = ""               # Phoneme teacher cache path (default: pretrained/phoneme/2019LA_train.json)
-    lambda_sup: float = 0.1             # Weight for class-balanced excess SupCon loss
+    lambda_sup: float = 0.1             # Weight for class-weighted excess SupCon loss
     lambda_spk_ce: float = 0.1          # Weight for bonafide-only speaker CE loss
     lambda_content: float = 0.1         # Weight for phoneme-teacher KL distillation loss
     lambda_indep: float = 0.1           # Weight for class-conditional debiased linear CKA loss

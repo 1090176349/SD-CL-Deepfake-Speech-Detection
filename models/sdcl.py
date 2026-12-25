@@ -6,7 +6,7 @@ Projects the 512-d fused representation z_fusion into three 256-d latent subspac
     392-class IPA phoneme teacher (wav2vec2-lv-60-espeak-cv-ft) to prevent collapse;
   - Speaker subspace (z_speaker): supervised via 20-way linear cross-entropy L_spk strictly over
     bonafide utterances, avoiding noisy mimicry labels from VC/TTS spoofs;
-  - Spoof subspace (z_spoof): supervised via weighted BCE L_cls (0.9 / 0.1) and class-balanced
+  - Spoof subspace (z_spoof): supervised via class-weighted two-class CE L_cls (0.9 / 0.1) and class-weighted
     excess supervised contrastive loss L_sup. Only z_spoof and the binary classifier run at inference.
 
 Key stability mechanisms:
@@ -23,7 +23,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-# Class weights for weighted BCE (0 = bonafide, 1 = spoof; counters ~1:9 class imbalance)
+# Class weights for two-class weighted cross-entropy (0 = bonafide, 1 = spoof; counters ~1:9 class imbalance)
 WCE_WEIGHTS = (0.9, 0.1)
 
 
@@ -110,7 +110,7 @@ def supcon_loss(
     tau: float = 0.1,
     class_weights: tuple[float, float] | None = WCE_WEIGHTS,
 ) -> torch.Tensor:
-    """Class-balanced excess supervised contrastive loss L_sup in FP32 [Eq. (11)].
+    """Class-weighted excess supervised contrastive loss L_sup in FP32 [Eq. (11)].
 
     Subtracts the irreducible per-anchor lower bound log|P(i)| so optimal loss equals 0.0,
     and weights anchors by class to prevent majority-class dominance.
@@ -230,9 +230,9 @@ class SDCLLoss(nn.Module):
         speakers: torch.Tensor,
         phone: torch.Tensor | None = None,
     ) -> dict[str, torch.Tensor]:
-        # 1. Weighted binary classification loss L_cls, Eq. (10)
+        # 1. Class-weighted two-class CE classification loss L_cls, Eq. (10)
         l_cls = F.cross_entropy(out["logits"].float(), labels, weight=self.wce)
-        # 2. Class-balanced excess SupCon loss L_sup, Eq. (11)
+        # 2. Class-weighted excess SupCon loss L_sup, Eq. (11)
         l_sup = supcon_loss(out["p_spoof"], labels, self.tau)
 
         # 3. Bonafide-only speaker CE loss L_spk, Eq. (12a)
