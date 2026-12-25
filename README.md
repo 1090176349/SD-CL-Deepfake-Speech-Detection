@@ -14,10 +14,10 @@ This repository provides an end-to-end framework for cross-domain audio deepfake
 
 1. **LAWA (Layer-wise Adaptive Weighted Aggregation, `3.81M`)**: Extracts per-layer temporal statistics (`[mean; std]`) from all 24 XLS-R-300M Transformer hidden layers, applies LayerNorm standardization, computes normalized sigmoid convex layer weights (with zero-initialized bias $b_l$) combined with a pre-normalized top-layer residual anchor $H^{(24)}$, followed by Attentive Statistics Pooling (ASP) and a Squeeze-and-Excitation Channel Gating Network (SE-CGN) to produce $z_{\text{time}} \in \mathbb{R}^{512}$.
 2. **MS-SAN (Multi-Scale Spectral Attention Network, `2.66M` + Gated Residual Fusion `0.53M`)**: Extracts three per-utterance CMVN-normalized spectral views (80-bin log-Mel, 257-bin linear STFT, 84-bin CQT) with mild training-only SpecAugment, encodes each view via 4 lightweight multi-scale residual blocks (GroupNorm(8), depthwise-separable convolutions in Blocks 2–4) and frequency-time dual attention to obtain $z_{\text{freq}} \in \mathbb{R}^{512}$, and fuses $z_{\text{time}}$ and $z_{\text{freq}}$ through gated residual fusion (with 25% training-only spectral modality dropout) into $z_{\text{fusion}} \in \mathbb{R}^{512}$.
-3. **SD-CL (Structured Subspace Disentangled Contrastive Learning, `1.72M`)**: Projects $z_{\text{fusion}}$ into three 256-d latent subspaces—content ($z_{\text{content}}$), speaker ($z_{\text{speaker}}$), and spoof ($z_{\text{spoof}}$)—trained with:
-   - Weighted binary cross-entropy $\mathcal{L}_{\text{cls}}$ (`0.9 / 0.1`) + class-balanced excess supervised contrastive loss $\mathcal{L}_{\text{sup}}$;
+3. **SD-CL (Structured Subspace Disentangled Contrastive Learning, `1.72M`)**: Projects $z_{\text{fusion}}$ into three 256-d latent subspaces (content $z_{\text{content}}$, speaker $z_{\text{speaker}}$, and spoof $z_{\text{spoof}}$), trained with:
+   - Class-weighted two-class cross-entropy $\mathcal{L}_{\text{cls}}$ (`0.9 / 0.1`) + class-weighted excess supervised contrastive loss $\mathcal{L}_{\text{sup}}$;
    - Bonafide-only 20-way speaker cross-entropy $\mathcal{L}_{\text{spk}}$ (preventing noisy VC/TTS mimicry labels from corrupting speaker centroids);
-   - Training-only phoneme-teacher KL distillation $\mathcal{L}_{\text{cnt}}$ (392 IPA classes from frozen `facebook/wav2vec2-lv-60-espeak-cv-ft`) to prevent content subspace collapse;
+   - Training-only phoneme-level KL knowledge distillation $\mathcal{L}_{\text{cnt}}$ (matching normalized 392-class empirical phoneme distributions from frozen `facebook/wav2vec2-lv-60-espeak-cv-ft`) to prevent content subspace collapse;
    - Auxiliary gradient isolation (`aux_grad_scale = 0.0`) + batch-size-unbiased Class-Conditional Debiased Linear CKA ($\mathcal{L}_{\text{indep}}$).
    - **At inference, only the $z_{\text{spoof}}$ encoder and binary linear classifier are executed (`0.001 GFLOPs`)**, requiring zero speaker or phoneme labels.
 
@@ -147,12 +147,14 @@ All models are trained exclusively on **ASVspoof 2019 LA train** with online **R
 
 **Quantitative Disentanglement Verification (Held-Out ASVspoof 2019 LA dev, 3-Seed Mean ± Std):**
 - Bonafide speaker linear probe (20 speakers, chance `5.0%`): `z_speaker = 94.05 ± 0.63%` vs. `z_spoof = 60.61 ± 7.50%` (`−33.44%` speaker stripping);
-- Within-class debiased linear CKA: `wCKA(z_speaker, z_spoof) = 0.133 ± 0.017`, `wCKA(z_content, z_spoof) = 0.194 ± 0.028`;
+- Within-class debiased linear CKA: `wCKA(z_speaker, z_spoof) = 0.133 ± 0.016`, `wCKA(z_content, z_spoof) = 0.194 ± 0.028`;
 - Content non-degeneracy probe (392 IPA classes): phoneme teacher KL `0.915 ± 0.001` (vs. uniform `3.236`, `−71.7%`), dominant phoneme Top-1 `24.28 ± 2.60%` (`93×` chance `0.26%`), Top-5 `75.95%`.
 
 ---
 
-## 6. Citation
+## 6. Citation & License
+
+This codebase is released under the [MIT License](LICENSE). If you find this work useful, please cite:
 
 ```bibtex
 @article{zhang2026sdcl,
